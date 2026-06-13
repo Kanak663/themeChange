@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme change</title>
+    <style>
+        body{
+          
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--bg-color) ;
+        }
+        .dark{
+            --bg-color:#020202;
+            --text-color:rgb(219, 220, 219);
+            --bg-box:#5b5b5b;
+            --bg-title:	#f1bf35;
+        }
+         .light{
+            --bg-color:#fdfbfb;
+            --text-color:rgb(63, 64, 63);
+            --bg-box:#c5c4c4;
+            --bg-title:	#f1bf35;
+        }
+        p{
+            text-align: justify;
+            width: 300px;
+            background-color: var(--bg-box);
+            color:var(--text-color);
+            padding: 20px;
+            border: 2px solid gray;
+            border-radius: 15px;
+          
+        }
+       
+        #title{
+            width: 40px;
+            text-align: center;
+            background-color: var(--bg-title);
+            padding: 3px;
+            border-radius: 5px;
+            color: rgb(255, 255, 254);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="dark">
+    <h2 id="title" onclick="changeTheme()">&#9728;</h2>
+    <div class="container">
+         <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsa doloribus tenetur nulla eius reprehenderit ad numquam omnis et natus tempora, corporis odit similique debitis impedit vel beatae sequi voluptatum eligendi!</p>
+    </div>
+    <script>
+        function changeTheme()
+        {
+            var bodyClass=document.body.classList;
+            if(bodyClass.contains("light"))
+        {
+             bodyClass.remove("light");
+             bodyClass.add("dark");
+             document.getElementById("title").innerHTML="&#9728;";
+        }
+        else{
+            bodyClass.remove("dark");
+             bodyClass.add("light");
+              document.getElementById("title").innerHTML="&#9790;";
+        }
+       
+        }
+    </script>
+</body>
+</html>
